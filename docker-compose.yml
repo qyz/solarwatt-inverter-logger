@@ -1,0 +1,21 @@
+services:
+  logger:
+    build: .
+    restart: on-failure:5
+    environment:
+      # Required. LAN IP address of the SOLARWATT inverter's Modbus TCP interface.
+      INVERTER_IP: ${INVERTER_IP}
+      # Modbus TCP port. Default: 502.
+      INVERTER_PORT: ${INVERTER_PORT:-502}
+      # Modbus unit/slave ID. Default: 247 (the common FoxESS default).
+      UNIT_ID: ${UNIT_ID:-247}
+      # Polling interval in milliseconds. Default: 60000 (60s).
+      POLL_INTERVAL_MS: ${POLL_INTERVAL_MS:-60000}
+      # Path to the JSON Lines log file inside the container. Mounted to ./data on the host below.
+      OUTPUT_PATH: /data/inverter-log.jsonl
+      # Required. MQTT broker URL to publish readings to, e.g. mqtt://broker.local:1883
+      MQTT_URL: ${MQTT_URL}
+      # Required. MQTT topic that JSON readings are published to.
+      MQTT_TOPIC: ${MQTT_TOPIC}
+    volumes:
+      - ./data:/data
